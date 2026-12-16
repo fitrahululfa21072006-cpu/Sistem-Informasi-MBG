@@ -1,0 +1,142 @@
+
+:root {
+    --mbg-emerald: #3999cf;
+    --mbg-dark: #176a9c;
+    --mbg-gold: #d6ad55;
+    --mbg-bg: #eef7ff;
+    --mbg-text: #25445b;
+}
+
+body {
+    background: linear-gradient(135deg, #eaf6ff, #f8fcff) !important;
+    color: var(--mbg-text);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    position: relative;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid rgba(190, 225, 248, .8) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 35px rgba(32, 113, 165, .09) !important;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(120deg, #176a9c, #65b9e8) !important;
+    color: white !important;
+    border: 0 !important;
+    padding: 18px 22px;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--mbg-dark);
+    font-weight: 700;
+}
+
+.btn-success,
+.btn-primary {
+    background: var(--mbg-emerald) !important;
+    border-color: var(--mbg-emerald) !important;
+    color: white !important;
+    border-radius: 11px;
+    padding: 9px 17px;
+}
+
+.btn-success:hover,
+.btn-primary:hover {
+    background: var(--mbg-dark) !important;
+    border-color: var(--mbg-dark) !important;
+}
+
+.btn-warning {
+    background: var(--mbg-gold) !important;
+    border-color: var(--mbg-gold) !important;
+    color: #493813 !important;
+    border-radius: 10px;
+}
+
+.btn-danger, .btn-info, .btn-outline-secondary {
+    border-radius: 10px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #cce4f6;
+    border-radius: 11px;
+    padding: 11px 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--mbg-emerald);
+    box-shadow: 0 0 0 .2rem rgba(57, 153, 207, .15);
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #e4f3ff;
+    color: #176a9c;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    padding: 15px 12px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 14px 12px;
+    border-color: #e6f0f8;
+}
+
+.table-hover tbody tr:hover {
+    background: #f0f8ff;
+}
+
+.alert {
+    border: 0;
+    border-radius: 14px;
+}
+
+.pagination .page-link {
+    color: var(--mbg-dark);
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+.pagination .active .page-link {
+    background: var(--mbg-emerald);
+    border-color: var(--mbg-emerald);
+    color: white;
+}
+
+.badge {
+    border-radius: 8px;
+    padding: 7px 10px;
+}
+
+@media(max-width: 768px) {
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .card-body {
+        padding: 16px !important;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .table {
+        min-width: 700px;
+    }
+}

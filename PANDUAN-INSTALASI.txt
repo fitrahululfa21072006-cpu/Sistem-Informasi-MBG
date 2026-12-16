@@ -1,0 +1,68 @@
+PANDUAN MENJALANKAN WEBSITE MBG (LARAVEL 12)
+============================================
+
+A. PERSIAPAN
+1. Install dan jalankan XAMPP.
+2. Aktifkan Apache dan MySQL.
+3. Pastikan PHP minimal 8.2 tersedia di Command Prompt.
+4. Ekstrak ZIP ini ke folder, misalnya C:\xampp\htdocs\mbg.
+   Pastikan file artisan berada langsung di dalam folder mbg.
+
+B. MEMBUAT DATABASE
+1. Buka http://localhost/phpmyadmin
+2. Buat database baru dengan nama: mbg
+3. Pilih database mbg, lalu klik menu Import.
+4. Pilih file mbg.sql yang ada di folder proyek ini.
+5. Klik Import/Kirim dan tunggu sampai selesai.
+   File SQL ini berisi struktur tabel dan data awal proyek.
+
+C. MENYIAPKAN LARAVEL
+1. Buka Command Prompt.
+2. Jalankan:
+   cd C:\xampp\htdocs\mbg
+3. Buat file .env dari template:
+   copy .env.example .env
+4. Jika folder vendor belum tersedia, jalankan:
+   composer install
+   (Arsip ini menyertakan folder vendor; perintah di atas hanya jika vendor tidak ada.)
+5. Buat APP_KEY:
+   php artisan key:generate
+6. Bersihkan cache konfigurasi:
+   php artisan optimize:clear
+7. Buat tautan file upload:
+   php artisan storage:link
+
+D. MENJALANKAN WEBSITE
+1. Jalankan:
+   php artisan serve
+2. Buka halaman publik:
+   http://127.0.0.1:8000
+3. Halaman login:
+   http://127.0.0.1:8000/login
+4. Setelah login, panel admin berada di:
+   http://127.0.0.1:8000/admin
+
+E. AKUN LOGIN
+Email admin dari data SQL:
+admin@mbg.test
+
+Password akun tidak dicantumkan di panduan ini. Jika belum mengetahui password,
+reset password admin melalui proses reset yang aman atau buat hash password baru
+menggunakan Laravel; jangan mengubah atau menghapus data tabel lainnya.
+
+F. CATATAN PENTING
+- Jangan jalankan php artisan migrate:fresh karena perintah itu menghapus tabel/data.
+- Database mbg.sql adalah dump untuk diimpor ke database kosong bernama mbg.
+- Jika database sudah berisi data penting, lakukan backup terlebih dahulu sebelum import.
+- Foto dan video dokumentasi tersimpan di storage/app/public/dokumentasi.
+- Foto menu tersimpan di storage/app/public/menu-makanan.
+- Sidebar admin tersedia pada halaman manajemen. Navbar halaman publik tetap berada
+  di halaman utama website.
+- Jangan membagikan file .env karena berisi konfigurasi rahasia aplikasi.
+
+G. PASSWORD AWAL (OPSIONAL)
+Jika ingin menggunakan akun awal yang mudah diingat, buka phpMyAdmin,
+pilih database mbg, lalu impor file reset-admin-password.sql.
+Email    : admin@mbg.test
+Password : AdminMBG123!
+Segera ganti password setelah berhasil login.
