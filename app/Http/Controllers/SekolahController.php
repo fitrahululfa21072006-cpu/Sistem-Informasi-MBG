@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Http\Controllers;
@@ -7,7 +8,9 @@ use Illuminate\Http\Request;
 
 class SekolahController extends Controller
 {
-    // Menampilkan daftar sekolah, pencarian, filter, dan statistik
+    /**
+     * Menampilkan daftar sekolah, pencarian, filter, dan statistik.
+     */
     public function index(Request $request)
     {
         $query = Sekolah::query();
@@ -39,12 +42,8 @@ class SekolahController extends Controller
         // Statistik keseluruhan sekolah
         $totalSekolah = Sekolah::count();
         $totalSiswa = Sekolah::sum('jumlah_siswa');
-
-        $totalKecamatan = Sekolah::distinct()
-            ->count('kecamatan');
-
-        $totalKabupaten = Sekolah::distinct()
-            ->count('kabupaten');
+        $totalKecamatan = Sekolah::distinct()->count('kecamatan');
+        $totalKabupaten = Sekolah::distinct()->count('kabupaten');
 
         // Daftar pilihan filter
         $daftarKecamatan = Sekolah::select('kecamatan')
@@ -68,13 +67,17 @@ class SekolahController extends Controller
         ));
     }
 
-    // Form tambah sekolah
+    /**
+     * Menampilkan formulir tambah sekolah.
+     */
     public function create()
     {
         return view('sekolah.create');
     }
 
-    // Menyimpan data sekolah
+    /**
+     * Memvalidasi dan menyimpan data sekolah baru.
+     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -94,19 +97,25 @@ class SekolahController extends Controller
             ->with('success', 'Data sekolah berhasil ditambahkan!');
     }
 
-    // Menampilkan detail sekolah
+    /**
+     * Menampilkan detail sekolah.
+     */
     public function show(Sekolah $sekolah)
     {
         return view('sekolah.show', compact('sekolah'));
     }
 
-    // Form edit sekolah
+    /**
+     * Menampilkan formulir edit sekolah.
+     */
     public function edit(Sekolah $sekolah)
     {
         return view('sekolah.edit', compact('sekolah'));
     }
 
-    // Memperbarui data sekolah
+    /**
+     * Memvalidasi dan memperbarui data sekolah.
+     */
     public function update(Request $request, Sekolah $sekolah)
     {
         $validated = $request->validate([
@@ -126,7 +135,9 @@ class SekolahController extends Controller
             ->with('success', 'Data sekolah berhasil diperbarui!');
     }
 
-    // Menghapus data sekolah
+    /**
+     * Menghapus data sekolah.
+     */
     public function destroy(Sekolah $sekolah)
     {
         $sekolah->delete();
