@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Http\Controllers;
@@ -44,7 +43,7 @@ class MenuMakananController extends Controller
             'nama_menu' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
             'kategori' => 'nullable|string|max:100',
-            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'komposisi' => 'nullable|string',
             'kalori' => 'required|integer|min:0',
             'harga' => 'required|numeric|min:0',

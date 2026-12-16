@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Http\Controllers;
@@ -81,15 +80,17 @@ class SekolahController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama_sekolah' => 'required|string|max:255',
-            'npsn' => 'required|string|max:255|unique:sekolahs,npsn',
-            'alamat' => 'required|string',
-            'kecamatan' => 'required|string|max:255',
-            'kabupaten' => 'required|string|max:255',
-            'nama_kepala_sekolah' => 'nullable|string|max:255',
-            'no_telepon' => 'nullable|string|max:20',
-            'jumlah_siswa' => 'required|integer|min:0',
-        ]);
+    'nama_sekolah' => 'required|string|max:255',
+    'npsn' => 'required|string|max:255|unique:sekolahs,npsn',
+    'alamat' => 'required|string',
+    'kecamatan' => 'required|string|max:255',
+    'kabupaten' => 'required|string|max:255',
+    'nama_kepala_sekolah' => 'nullable|string|max:255',
+    'no_telepon' => 'nullable|string|max:20',
+    'jumlah_siswa' => 'required|integer|min:0',
+]);
+
+ 
 
         Sekolah::create($validated);
 
