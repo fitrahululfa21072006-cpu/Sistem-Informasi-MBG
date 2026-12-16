@@ -22,7 +22,7 @@ Sistem Informasi Manajemen Program Makan Bergizi Gratis (MBG) adalah aplikasi be
 - Manajemen Sistem
 
 ## Anggota Kelompok
-1. Fitrah Ulul Ulfa
+1. Fitrahul Ulfa
 2. Keisya Nazifa
 3. Noor Qurratul Aina
 4. Safira
